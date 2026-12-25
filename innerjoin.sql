@@ -1,0 +1,11 @@
+use mydb;
+create table producer(product_id int primary key,producer_name varchar(20),product_name varchar(20),price int);
+create table customer(customer_id int primary key,product_id int,foreign key (product_id) references producer(product_id),customer_name varchar(20),price int);
+insert into producer values(1,'Rahul','Soaps',200),(2,'Suresh','Brush',20),(3,'Madhav','Snacks',300),(4,'Venky','clothes',500),(5,'Vinod','Furniture',1000);
+desc producer;
+select * from producer;
+insert into customer values(11,1,'Indu',100),(12,2,'Akshu',10),(13,3,'Ramesh',200),(14,4,'Prakash',300),(15,5,'Siri',800);
+desc customer;
+select * from customer;
+select producer_name,product_name,customer_name from producer inner join customer on producer.product_id=customer.product_id;
+select producer_name,product_name,customer_name,producer.product_id from producer inner join customer on producer.product_id=customer.product_id;
