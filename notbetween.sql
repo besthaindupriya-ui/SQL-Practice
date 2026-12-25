@@ -1,0 +1,14 @@
+use mydb;
+create table item(id int primary key,name varchar(20),price int,count int,quality varchar(20));
+insert into item values(1,'Chocolate',10,30,'Best');
+insert into item values(2,'Biscuit',20,25,'Medium');
+insert into item values(3,'Bottle',200,50,'Best');
+insert into item values(4,'Plate',100,100,'Average');
+insert into item values(5,'Chips',50,200,'Low');
+insert into item values(6,'Dorritos',150,100,'Medium');
+insert into item values(7,'Blanket',500,250,'Best');
+insert into item values(8,'Purses',300,50,'Medium');
+select * from item;
+select * from item where price not between 100 and 500;
+select name,price,count from item where price not between 100 and 500 group by name,price,count;
+select * from item where name not between 'Chocolate' and 'purses';
